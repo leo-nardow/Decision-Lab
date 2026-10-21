@@ -55,3 +55,36 @@ SOURCES.md              toutes les sources (URL, date, licence)
 | Visualisation | carte + app (B5–B7, D1) |
 | Modèle/Optimisation | C3–C10 |
 | Produit/Éthique/Pitch | `docs/`, `slides/`, coûts, carbone |
+
+
+## Sources
+
+### Transports :
+National access point for transport data: \
+https://transport.data.gouv.fr/datasets
+
+Public transit (GTFS) \
+https://transport.data.gouv.fr/datasets?type=public-transit
+
+Shared vehicles (GBFS) \
+https://transport.data.gouv.fr/datasets?type=vehicles-sharing
+
+Citiz car sharing, partner of the hackathon (GBFS feeds per regional network) \
+https://transport.data.gouv.fr/datasets/offre-et-disponibilite-temps-reel-du-service-citiz-en-autopartage-metropole-de-lyon
+
+Transport stops in France (national aggregate of GTFS stops, not deduplicated) \
+https://www.data.gouv.fr/datasets/arrets-de-transport-en-france
+
+### Population
+
+Worldwide catalog of GBFS feeds (MobilityData) \
+https://github.com/MobilityData/gbfs/blob/master/systems.csv
+
+Population per 200 m grid square (INSEE, Filosofi) \
+https://www.insee.fr/fr/statistiques/8735162
+
+Administrative and IRIS boundaries (IGN)\
+https://geoservices.ign.fr/adminexpress
+
+Pedestrian and road network (OpenStreetMap)\
+https://download.geofabrik.de/europe/france.html
