@@ -1,0 +1,7 @@
+key,value,unit,scope,status
+accessibility,0.01822600915729622,option / habitant,mediane des indices de carreaux entiers calculables,estimation reseau
+new_citiz_population,20202.0,habitants,"nouvellement couverts par Citiz, pas tous modes",couverture potentielle
+cost_per_person,9.392634392634392,EUR / habitant,"enveloppe publique brute HT 3 ans, frais communs compris",scenario de cout
+carbon,,tCO2e / an,3 scenarios conditionnels,"non chiffrable, facteurs et report modal absents"
+equity,0.2857142857142857,part,investissement dans carreau d'origine avec <=1 mode observe accessible,"equite d'offre, pas equite sociale"
+baseline_gain,4741.0,habitants,"meme budget, candidats, couts et couverture; classement individuel fixe",comparaison deterministe

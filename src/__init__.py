@@ -1,0 +1,1 @@
+"""Local mobility data ingestion."""

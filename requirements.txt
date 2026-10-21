@@ -1,16 +1,12 @@
-pandas>=2.0
-numpy>=1.24
-geopandas>=0.14
-shapely>=2.0
-pyproj>=3.6
-pyarrow>=14.0
-requests>=2.31
-pyyaml>=6.0
-pytest>=8.0
-
-# Étapes suivantes (accessibilité, modèle, optimisation, carte, app)
-scikit-learn>=1.4
-pulp>=2.8
-folium>=0.16
-streamlit>=1.35
-# Optionnel pour la marche sur réseau OSM : pandana, osmnx ou r5py
+requests>=2.32.3,<3
+jupyterlab>=4.2,<5
+notebook>=7.2,<8
+ipykernel>=6.29,<8
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+pandas>=2.2,<4
+folium>=0.17,<1
+geopandas>=1.0,<2
+pyproj>=3.7,<4
+plotly>=6,<7
+osmium>=4,<5

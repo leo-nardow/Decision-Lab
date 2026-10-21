@@ -1,0 +1,2 @@
+# Optional browser validation only; not needed for ETL or the HTML dashboard.
+playwright>=1.55,<2

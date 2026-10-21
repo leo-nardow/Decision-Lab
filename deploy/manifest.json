@@ -1,0 +1,50 @@
+{
+  "exports/accessibility_cells.csv": {
+    "bytes": 705796,
+    "sha256": "050b1ed7b0fa059422a9a9c798ac549056ab1e6b82f750cb92fcb2e7488aa3ee"
+  },
+  "exports/budget_scenarios.csv": {
+    "bytes": 49414,
+    "sha256": "8c0dc373e87f7993a9b36c9a1c44ee1addeae7e6251b43ef5e8ebc280d8646d8"
+  },
+  "exports/carbon_assumptions.csv": {
+    "bytes": 1153,
+    "sha256": "4d8d865eeea45a8355aca662cddad4138ccd309e5549f6ad2eb1f9c9d695de02"
+  },
+  "exports/decision_kpis.csv": {
+    "bytes": 759,
+    "sha256": "34b41e918b0cd7be33eb3324631323e700c76157e96f3aec4be78a02735ae633"
+  },
+  "exports/recommended_sites.csv": {
+    "bytes": 4273,
+    "sha256": "41eab2bd9c83977f2180e2ac11302300450c127ec213fdc7a8a1af5063921595"
+  },
+  "index.html": {
+    "bytes": 8503184,
+    "sha256": "1a991596b4f8b845f69081a8ac5dfe4f38f03997d919be30c0c93a9cebde5785"
+  },
+  "licences/LICENSE.leaflet.txt": {
+    "bytes": 1394,
+    "sha256": "97c194191510b19c72d25094922821a888d5d9bafb909ea7a38c9bf5b6c40a08"
+  },
+  "licences/LICENSE.markercluster.txt": {
+    "bytes": 1072,
+    "sha256": "c14f7ab1a0cfd6bb5c686802a553b182d7fe4ff2f02592be9fadd1c50526b76e"
+  },
+  "licences/LICENSE.plotly.txt": {
+    "bytes": 1107,
+    "sha256": "b18358aa7aebebf8ff22808f29da308ea22dcffc7cf62383b3c4f65afb22bf0d"
+  },
+  "lyon_mobility_existing.html": {
+    "bytes": 12472193,
+    "sha256": "03e85a410800a4f9313787a36185aa68a284a37f3cf32b097cfa8eb767ab4ebd"
+  },
+  "publication.html": {
+    "bytes": 5489,
+    "sha256": "38ca2f80ef0a5767554e264a5c8c754167bdb406015867a053030c1cb9ba3f50"
+  },
+  "publication_audit.json": {
+    "bytes": 4633,
+    "sha256": "1b499338d620ea7c9ed89f2a39218b6728e9040dcd31dc05f9f8e6a7b7d9615d"
+  }
+}

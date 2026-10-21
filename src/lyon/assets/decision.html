@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobility — Lyon · Aide à la décision</title>
+<style>__LEAFLET_CSS__</style>
+<style>__CSS__</style>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#synthese"><span class="brand-symbol">M<span>↗</span></span><span>MOBILITY<small>DECISION LAB</small></span></a>
+  <div class="territory-tag"><i></i> LYON <span>69123</span></div>
+  <p class="nav-label">DU CONSTAT À L'ACTION</p>
+  <nav aria-label="Navigation principale">
+    <button data-view="synthese" class="active" aria-current="page"><span>01</span>Synthèse décisionnelle</button>
+    <button data-view="diagnostic"><span>02</span>Diagnostic territorial</button>
+    <button data-view="optimisation"><span>03</span>Implantations & budget</button>
+    <button data-view="analyse"><span>04</span>Analyse avancée</button>
+    <button data-view="historique"><span>05</span>Carte actuelle & données</button>
+  </nav>
+  <div class="sidebar-bottom"><span class="mini-label">ÉPITECH × CITIZ × MICROSOFT</span><p>Hackathon Mobility<br><b>Décider, sans surinterpréter.</b></p><span class="prototype">PROTOTYPE · SCÉNARIOS EXPLICITES</span></div>
+</aside>
+<main>
+  <header class="topbar"><span>INTELLIGENCE TERRITORIALE <b>/ LYON</b></span><span class="pipeline-status"><i></i>Calculs locaux · <span id="generated-date"></span></span></header>
+  <div id="fatal-error" class="error" role="alert" hidden></div>
+  <noscript><div class="error">Activez JavaScript pour les cartes et scénarios. Les exports CSV restent accessibles dans le dossier lyon_decision.</div></noscript>
+  <section class="scenario-bar" aria-label="Scénario global Lyon">
+    <label class="budget-label">ENVELOPPE PUBLIQUE HT · 3 ANS <output id="budget-value" for="budget">210 000 € HT</output><input id="budget" type="range" min="0" max="420000" step="10000" value="210000" aria-label="Budget public HT sur trois ans"></label>
+    <label>Modèle économique<select id="cost-scenario"><option value="central">Central · accompagnement</option><option value="bas">Bas · minimal</option><option value="haut">Haut · prudent</option></select></label>
+    <label>Objectif de sélection<select id="equity"><option value="0">Efficacité · habitants / €</option><option value="1">Équité · poids ×2 si ≤1 mode</option></select></label>
+    <div class="scenario-caption">Même budget HT.<br><button class="text-button" data-goto="analyse">Hypothèses & sources ↗</button></div>
+  </section>
+
+  <section data-page="synthese">
+    <div class="page-heading"><div><span class="eyebrow">01 / SYNTHÈSE DÉCISIONNELLE</span><h1>Les bons sites.<br><span>Le meilleur impact.</span></h1><p>Où développer Citiz pour rapprocher l'autopartage des habitants ?<br>Un diagnostic piéton, des sites concrets à vérifier, un budget maîtrisé.</p></div><div class="hero-stamp"><strong>5 MIN</strong><span>À PIED · RÉSEAU OSM</span><div>200 × 200 m<br><b>La bonne échelle pour décider.</b></div></div></div>
+    <div class="story-grid">
+      <article class="story"><span class="step">LE CONSTAT</span><h2 id="problem-value"></h2><p>habitants des carreaux calculables hors couverture Citiz à cinq minutes, selon le modèle.</p><small id="problem-context"></small></article>
+      <article class="story"><span class="step">LA PROPOSITION</span><h2 id="solution-value"></h2><p>stations théoriques sélectionnées sur des axes viaires, après calcul des recouvrements.</p><small>Implantations soumises à visite et accord de l'opérateur.</small></article>
+      <article class="story accent"><span class="step">L'IMPACT POTENTIEL</span><h2 id="impact-value"></h2><p>habitants supplémentaires couverts par Citiz, sans double compte entre les sites.</p><small id="impact-context"></small></article>
+    </div>
+    <div class="section-title"><h2>Les indicateurs qui éclairent la décision</h2><span>Scénario, pas résultat observé</span></div>
+    <div id="decision-kpis" class="kpi-grid" aria-live="polite"></div>
+    <div class="overview-grid">
+      <article class="panel"><div class="panel-heading"><div><span class="eyebrow">PASSER DU DIAGNOSTIC AU TERRAIN</span><h2>Le plan d'implantation</h2></div><button class="text-button" data-goto="optimisation">Explorer les sites ↗</button></div><div id="summary-map" class="map summary-map" aria-label="Aperçu des sites recommandés"></div><div class="map-caption"><span class="legend-dot pink"></span>Citiz existant <span class="legend-dot teal"></span>Sites proposés <span class="legend-square"></span>Carreaux nouvellement couverts par Citiz</div></article>
+      <article class="panel impact-panel"><span class="eyebrow">POURQUOI OPTIMISER ?</span><h2>Un classement ne suffit pas.</h2><p>Deux sites proches peuvent toucher les mêmes habitants. Le modèle recalcule le gain après chaque choix.</p><div id="comparison-bars"></div><div id="comparison-callout" class="comparison-callout"></div><p class="fine-print">Référence : candidats classés par couverture individuelle / coût, sans réordonner après chaque choix. Les sites de gain nul sont écartés. Mêmes candidats, mêmes coûts, même budget.</p><div id="equity-tradeoff" class="tradeoff"></div></article>
+    </div>
+    <div class="integrity-note"><b>Ce que ces chiffres signifient.</b> Couverture potentielle d'un centroïde sur réseau OSM, pas prévision d'usage ni garantie d'accès depuis chaque domicile. INSEE : champ fiscal, millésime non confirmé. TCL actuel non disponible ; archive 2022 exclue des KPI principaux. Les coûts nécessitent des devis.</div>
+  </section>
+
+  <section data-page="diagnostic" hidden>
+    <div class="page-heading compact"><div><span class="eyebrow">02 / DIAGNOSTIC TERRITORIAL</span><h1>Observer avant d'implanter.</h1><p>375 mètres de cheminement à 4,5 km/h. Ni cercle à vol d'oiseau, ni présence dans le seul carreau.</p></div></div>
+    <div class="panel diagnostic-controls">
+      <label>Offre étudiée<select id="diagnostic-mode"><option value="all">Tous les lieux non historiques</option><option value="citiz">Citiz</option><option value="velov">Vélo'v</option><option value="scooter_parking">Zones de stationnement Dott</option><option value="rail">Gares physiques SNCF</option><option value="bus">Bus · archive TCL 2022</option><option value="metro">Métro · archive TCL 2022</option><option value="tram">Tram · archive TCL 2022</option><option value="funicular">Funiculaire · archive TCL 2022</option></select></label>
+      <label>Secteur du centroïde<select id="diagnostic-sector"><option value="all">Tous les secteurs de Lyon</option></select></label>
+      <label>Lecture de la carte<select id="diagnostic-metric"><option value="index">Options / habitant</option><option value="diversity">Diversité des modes</option><option value="options">Nombre de lieux accessibles</option><option value="priority">Zones prioritaires · ≤1 mode récent</option><option value="population">Population du carreau</option></select></label>
+    </div>
+    <div id="diagnostic-stats" class="stat-strip" aria-live="polite"></div>
+    <div class="panel"><div class="panel-heading"><h2>Accessibilité à cinq minutes</h2><button class="text-button" id="reset-diagnostic">Recentrer Lyon</button></div><div id="diagnostic-map" class="map large-map" aria-label="Carte d'accessibilité piétonne"></div><div class="map-caption" id="diagnostic-legend"></div></div>
+    <p class="fine-print">Les filtres de cette vue modifient uniquement ce diagnostic. La sélection budgétaire porte toujours sur Lyon. Les carreaux frontaliers ou sans origine raccordable sont gris et exclus des statistiques. Une zone Dott est un emplacement virtuel, pas un véhicule disponible.</p>
+    <div class="two-columns"><article class="panel padded"><span class="eyebrow">UN CONTRASTE MESURÉ</span><h2>Les lacunes Citiz par secteur</h2><div id="sector-chart"></div><p class="fine-print">Carreaux entiers attribués au secteur par centroïde : ces sommes ne sont pas les populations administratives des arrondissements.</p></article><article class="panel padded"><span class="eyebrow">TESTER LES HYPOTHÈSES</span><h2>Une mobilité à compléter, pas à remplacer.</h2><div id="hypotheses"></div><p>Ces croisements étayent une extension de Citiz. Ils ne permettent pas de prédire les réservations ni de conclure que les autres modes sont insuffisants.</p></article></div>
+  </section>
+
+  <section data-page="optimisation" hidden>
+    <div class="page-heading compact"><div><span class="eyebrow">03 / OPTIMISATION & RECOMMANDATIONS</span><h1>Chaque implantation doit compter.</h1><p>Déplacez le budget ou changez l'objectif. Cartes, gains marginaux et comparaison sont issus des mêmes calculs Python.</p></div></div>
+    <div id="optimization-stats" class="stat-strip" aria-live="polite"></div>
+    <article class="panel"><div class="panel-heading"><h2>Avant / après : la couverture Citiz</h2><div class="map-controls"><label>Plan affiché<select id="plan-method"><option value="optimized">Optimisé · après implantation</option><option value="reference">Référence · après implantation</option><option value="before">Avant · stations existantes</option></select></label><label><input id="show-existing" type="checkbox" checked> Stations Citiz</label><label><input id="show-complement" type="checkbox"> Vélo'v & Dott</label><label><input id="show-routes" type="checkbox" checked> Cheminements ≤5 min</label></div></div>
+    <div id="optimization-map" class="map large-map" aria-label="Carte des implantations recommandées"></div><div class="map-caption"><span class="legend-dot pink"></span>Existant <span class="legend-dot teal"></span>Projet <span class="legend-line"></span>Portions du réseau permettant de rejoindre le projet en cinq minutes. Les carreaux colorés représentent des centroïdes couverts, pas des isochrones surfaciques.</div></article>
+    <div class="section-title"><h2>Les implantations, dans l'ordre de sélection</h2><span>Emplacements théoriques · validation foncière requise</span></div>
+    <div id="site-list" class="site-list"></div>
+    <p class="fine-print">Le point sur l'axe routier identifie une zone de recherche, pas une place de stationnement autorisée. Aucun foncier ni potentiel commercial ne sont prétendus disponibles. Le glouton est reproductible, mais ne garantit pas l'optimum global.</p>
+  </section>
+
+  <section data-page="analyse" hidden>
+    <div class="page-heading compact"><div><span class="eyebrow">04 / ANALYSE AVANCÉE</span><h1>Des résultats défendables.</h1><p>Les méthodes, les compromis et les incertitudes sont aussi importants que les chiffres.</p></div></div>
+    <div class="two-columns"><article class="panel padded"><span class="eyebrow">BUDGET → COUVERTURE</span><h2>Quelle enveloppe pour quel impact ?</h2><div id="budget-chart"></div><p class="fine-print">Scénario de coûts et objectif sélectionnés. Enveloppe totale sur trois ans, pas investissement initial seul.</p></article><article class="panel padded"><span class="eyebrow">EFFICACITÉ ↔ ÉQUITÉ</span><h2>Un choix de politique territoriale.</h2><div id="equity-comparison"></div><p>« Peu desservi » désigne ici un carreau avec au plus un mode non historique accessible. Ce n'est pas un indicateur de pauvreté, et l'absence d'un mode dans les données n'est pas une preuve d'absence réelle.</p></article></div>
+    <div class="two-columns"><article class="panel padded"><span class="eyebrow">ÉCONOMIE · SOURCES & HYPOTHÈSES, PAS DEVIS CITIZ LYON</span><h2>Une enveloppe publique HT sur trois ans.</h2><div id="economics-details"></div><details><summary>Périmètre, postes inclus et sources vérifiées</summary><div id="economics-sources"></div></details></article><article class="panel padded"><span class="eyebrow">CO₂ · AUCUNE RÉDUCTION OBSERVÉE</span><h2>Trois scénarios, un manque explicite.</h2><p>Adoption et kilomètres ci-dessous sont des hypothèses illustratives. Sans facteurs d'émission validés ni report modal observé, aucune tonne évitée n'est annoncée.</p><div id="carbon-details" class="table-scroll"></div><p class="formula">CO₂ = habitants × adoption × km substitués × (facteur remplacé − facteur du service)</p><p class="fine-print">Bilan net indisponible : fabrication, déplacements induits et exploitation restent à étudier.</p></article></div>
+    <details class="panel methodology" open><summary>Accessibilité : définition et limites</summary><div id="walking-details"></div><p>Le KPI demandé est exactement le nombre d'options / population du carreau. La médiane est une synthèse des indices, pas un nouveau score. Les faibles populations peuvent gonfler le ratio ; la diversité et les comptes bruts restent consultables. Les carreaux sans habitants ont un indice NULL.</p><div id="routing-quality"></div></details>
+    <details class="panel methodology"><summary>Choix de Lyon et comparaison des périmètres</summary><div id="territory-comparison" class="table-scroll"></div></details>
+    <details class="panel methodology"><summary>Catalogue des six KPI · scénario central initial</summary><div class="table-scroll">__KPI_TABLE__</div><p>Le tableau est une référence fixe à 210 000 €. Les cartes KPI de la synthèse répondent aux contrôles de scénario.</p></details>
+    <details class="panel methodology"><summary>Limites et conditions de passage à l'opérationnel</summary><ul>__LIMITS__</ul></details>
+    <div class="panel padded export-panel"><h2>Les données restent réutilisables.</h2><p>Exports tabulaires stables pour Power BI Desktop, sans publication automatique.</p><a href="..\lyon_decision\recommended_sites.csv" download>Implantations CSV ↗</a><a href="..\lyon_decision\accessibility_cells.csv" download>Accessibilité CSV ↗</a><a href="..\lyon_decision\budget_scenarios.csv" download>Scénarios CSV ↗</a><a href="..\lyon_decision\decision_kpis.csv" download>KPI CSV ↗</a><a href="..\lyon_decision\carbon_assumptions.csv" download>Hypothèses CO₂ ↗</a></div>
+  </section>
+
+  <section data-page="historique" hidden>
+    <div class="page-heading compact"><div><span class="eyebrow">05 / CARTE ACTUELLE & DONNÉES</span><h1>Votre observatoire, intact.</h1><p>Le dashboard préexistant est conservé octet pour octet, avec ses cartes, couleurs, clusters, fonds, filtres et fiches.</p></div><a class="text-button" href="lyon_mobility_existing.html" target="_blank" rel="noopener">Ouvrir en plein écran ↗</a></div>
+    <iframe id="legacy-frame" title="Dashboard et carte préexistants de Lyon" data-src="lyon_mobility_existing.html"></iframe>
+    <details class="panel methodology"><summary>Provenance des sources et données locales intégrées</summary><div id="sources-table" class="table-scroll"></div><div id="local-table" class="table-scroll"></div><p id="network-source"></p><p>Le sujet officiel n'a pas été trouvé dans les fichiers du projet. Le cadrage de l'équipe est explicite dans la documentation. Les projections départementales restent du contexte et ne sont jamais redistribuées sur les carreaux.</p></details>
+  </section>
+  <footer>MOBILITY DECISION LAB · LYON 69123 <span>Couverture estimée ≠ usage prédit ≠ impact observé.</span></footer>
+</main>
+<script id="decision-data" type="application/json">__DATA__</script>
+<script id="leaflet-license" type="text/plain">__LICENSE__</script>
+<script>__LEAFLET_JS__</script>
+<script>__JS__</script>
+</body>
+</html>

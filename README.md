@@ -1,44 +1,110 @@
-# Hackathon Mobility — Open data → décisions d'implantation
+# Mobility ETL — Démarrage rapide
 
-Outil d'aide à la décision pour choisir où implanter de nouvelles stations d'autopartage (Citiz), arrêts de bus et stations de vélos partagés.
+## Outil d'aide a la decision Citiz (sans notebook)
 
-- **Obj. 1** : carte choroplèthe de l'accès à la mobilité (options à 5 min à pied).
-- **Obj. 2** : couches par type d'arrêt/station + population desservie.
-- **Obj. 3 (cœur)** : modèle de potentiel d'usage + coûts + liste priorisée sous budget.
+Le dashboard comporte cinq vues : synthese, diagnostic pieton, recommandations sous
+budget, analyse avancee, et **dashboard preexistant conserve a l'identique**.
+Les recommandations estiment une couverture Citiz, pas une demande commerciale.
+TCL 2022 reste historique; le millesime INSEE est non confirme.
 
-## Démarrage rapide
+Depuis la racine, dans PowerShell :
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m src.lyon.ingestion
+.\.venv\Scripts\python.exe -m src.lyon.walking --extract
+.\.venv\Scripts\python.exe -m src.lyon.decision
+.\.venv\Scripts\python.exe -m src.lyon.dashboard
+Start-Process .\data\processed\visualizations\lyon_mobility_dashboard.html
+```
+
+L'ingestion reutilise les caches valides et decouvre les CSV locaux. L'extrait OSM
+est deja fourni en cache : la commande `walking --extract` ne le retelecharge pas.
+Apres ajout de donnees dans `data\raw\local\datasets`, relancer ingestion,
+decision, puis dashboard, dans cet ordre. Un schema inconnu est signale et exige
+un adaptateur : il n'est jamais interprete silencieusement.
+
+L'audit complet peut etre regenere separement :
+
+```powershell
+.\.venv\Scripts\python.exe -c "from pathlib import Path; from src.lyon.inventory import audit_data; audit_data(Path.cwd())"
+```
+
+Resultats et exports Power BI Desktop : `data\processed\lyon_decision`.
+Sources locales normalisees et versionnees : `data\processed\local_sources`.
+La carte historique reste dans `data\processed\visualizations\lyon_mobility_existing.html`.
+La nouvelle interface embarque Leaflet localement et utilise IGN, avec repli
+vectoriel sans tuiles si le service externe est indisponible.
+
+Methodes, couts, limites et validation : [guide decisionnel](docs/decision_support.md).
+Le modele economique distingue depenses publiques HT par site, frais communs
+et engagements operateur, avec sources et hypotheses consultables dans l'analyse.
+Export statique : `.\.venv\Scripts\python.exe -m src.lyon.deploy`.
+Procedure Netlify/GitHub Pages et reserves de licences :
+[publication statique](docs/publication_statique.md). Aucun backend requis.
+Les sections suivantes conservent le parcours historique par notebooks, facultatif.
+
+**Prérequis : Python 3.10+**, un navigateur et Internet pour la collecte et les fonds de carte.
+Conserver le dossier `data` fourni (données INSEE et contour de Lyon).
+Commandes à lancer **à la racine du projet**.
+
+## 1. Installer et lancer Jupyter
+
+**Windows (PowerShell) :**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m ipykernel install --sys-prefix --name mobility-etl --display-name "Python (Mobility ETL)"
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+**Linux (Bash) :**
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-
-# 1. Choisir/éditer la zone d'étude
-$EDITOR config/zone.yaml
-
-# 2. Ingestion (GTFS, GBFS, Filosofi, limites) -> data/processed/*.parquet
-make ingest            # ou: python -m src.ingest.run_ingest --config config/zone.yaml
-
-# 3. Tests
-make test
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python -m ipykernel install --sys-prefix --name mobility-etl --display-name "Python (Mobility ETL)"
+./.venv/bin/python -m jupyterlab
 ```
 
-Si un téléchargement échoue (réseau, URL qui a changé), les scripts disent précisément quel fichier placer à la main dans `data/raw/` : voir `docs/ingestion.md`.
+Sous Debian/Ubuntu, si `venv` ou Python manque : `sudo apt install python3 python3-venv python3-pip`.
+Ne pas réutiliser un `.venv` Windows sous Linux : le recréer.
 
-## Structure
+Installation à faire une seule fois. Ensuite, seule la dernière commande est nécessaire.
+Si `python` ouvre le Microsoft Store, installer Python ou utiliser le chemin de son interpréteur.
 
+## 2. Collecter et lancer les agrégations
+
+Dans Jupyter, choisir le noyau **Python (Mobility ETL)** puis ouvrir les notebooks dans cet ordre.
+Pour chacun, exécuter **toutes les cellules** (*Run → Run All Cells*) :
+
+1. `notebooks\07_lyon_mobility_ingestion.ipynb` : mettre `DOWNLOAD_ENABLED = True`, laisser `REFRESH = False`, puis exécuter pour collecter et consolider les données (cache réutilisé).
+2. `notebooks\05_population_heatmap.ipynb` : calculer les agrégations population/mobilité et générer la carte.
+3. `notebooks\06_mobility_dashboard.ipynb` : générer et afficher le dashboard.
+
+Pour actualiser les sources au lieu de réutiliser le cache, mettre `REFRESH = True` dans le notebook 07.
+
+## 3. Ouvrir le dashboard
+
+Dans un **deuxième terminal**, à la racine :
+
+**Windows (PowerShell) :**
+
+```powershell
+Start-Process .\data\processed\visualizations\lyon_mobility_dashboard.html
 ```
-config/zone.yaml        zone d'étude, mots-clés de recherche des flux, seuils
-data/raw|interim|processed   (non versionné, sauf .gitkeep)
-src/schemas.py          schémas parquet communs (contrat entre les rôles)
-src/config.py           chargement de la config
-src/geo.py              CRS, grille, utilitaires
-src/ingest/             gtfs.py, gbfs.py, filosofi.py, boundaries.py, run_ingest.py
-notebooks/              exploration
-app/                    application de démo (carte + curseur budget)
-docs/                   scope.md, schemas.md, ingestion.md, ethics.md
-slides/                 plans des deux soutenances
-SOURCES.md              toutes les sources (URL, date, licence)
+
+**Linux (Bash, session graphique) :**
+
+```bash
+xdg-open ./data/processed/visualizations/lyon_mobility_dashboard.html
 ```
+
+Le dashboard est un fichier HTML : **aucun serveur supplémentaire à lancer**.
+Après une nouvelle collecte, réexécuter 05 puis 06 et actualiser le navigateur.
+
+Documentation détaillée : [guide complet](docs/guide_complet.md).
 
 ## Conventions
 

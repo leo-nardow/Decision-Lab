@@ -1,0 +1,90 @@
+{
+  "technical_status": "static_bundle",
+  "public_release_status": "licence_clearance_required",
+  "historical_sha256": "03e85a410800a4f9313787a36185aa68a284a37f3cf32b097cfa8eb767ab4ebd",
+  "privacy": "Aucun compte utilisateur, reservation, nom de particulier ou secret applicatif identifie dans les champs exportes. Donnees INSEE agregees. Positions de flottes publiques conservees dans l'historique, dont Getaround : revue de redistribution et de minimisation requise avant ouverture publique; pas un audit juridique.",
+  "unresolved_sources": [
+    {
+      "source": "Dott Lyon",
+      "licence": "non precisee dans le PAN",
+      "url": "https://gbfs.api.ridedott.com/public/v2/lyon/gbfs.json"
+    },
+    {
+      "source": "Getaround Lyon",
+      "licence": "non precisee dans le PAN",
+      "url": "https://fr.getaround.com/gbfs/v3/lyon/gbfs"
+    },
+    {
+      "source": "Autopartage Clem France",
+      "licence": "non precisee dans le PAN",
+      "url": "https://gbfs.clem.mobi/gbfs.json"
+    },
+    {
+      "source": "TCL - archive officielle PAN avril 2022",
+      "licence": "mobility-licence",
+      "url": "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/c6a3d03f-f8e4-44f3-9e7d-fcaf1ab30b92/c6a3d03f-f8e4-44f3-9e7d-fcaf1ab30b92.20220415.060247.709832.zip"
+    },
+    {
+      "source": "Stations de recharge electrique",
+      "licence": "a verifier sur la fiche producteur",
+      "url": "https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=metropole-de-lyon%3Anrj_energie.irve&outputFormat=application%2Fjson&srsName=EPSG%3A4326"
+    },
+    {
+      "source": "Parkings de la Metropole",
+      "licence": "a verifier sur la fiche producteur",
+      "url": "https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=metropole-de-lyon%3Apvo_patrimoine_voirie.pvoparking&outputFormat=application%2Fjson&srsName=EPSG%3A4326"
+    },
+    {
+      "source": "Lieux de covoiturage",
+      "licence": "a verifier sur la fiche producteur",
+      "url": "https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=metropole-de-lyon%3Apvo_patrimoine_voirie.covoiturage&outputFormat=application%2Fjson&srsName=EPSG%3A4326"
+    },
+    {
+      "source": "Arrondissements officiels de Lyon",
+      "licence": "a verifier sur la fiche producteur",
+      "url": "https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=metropole-de-lyon%3Aadr_voie_lieu.adrarrond&outputFormat=application%2Fjson&srsName=EPSG%3A4326"
+    }
+  ],
+  "software": [
+    {
+      "name": "Leaflet 1.9.3",
+      "licence": "BSD-2-Clause"
+    },
+    {
+      "name": "Leaflet.markercluster 1.1.0",
+      "licence": "MIT"
+    },
+    {
+      "name": "Plotly.js 3.7.0",
+      "licence": "MIT",
+      "reference": "https://raw.githubusercontent.com/plotly/plotly.js/master/LICENSE"
+    }
+  ],
+  "financial_sources": [
+    {
+      "id": "dromolib",
+      "title": "Dromolib / INDDIGO, Etude autopartage Drome, juillet 2025",
+      "url": "https://dromolib.fr/wp-content/uploads/2025/10/202507-Rapport-Etude-Autopartage-Drome.pdf",
+      "pages": "PDF 85-86, 93-95; PDF 234 = annexe Citiz, page imprimee 3",
+      "file": "dromolib_202507.pdf",
+      "sha256": "42b8f62da122d6213c17db606d08537705a0bab7a813347fcae7024e0e8a4247"
+    },
+    {
+      "id": "citiz",
+      "title": "Citiz, Le livre blanc de l'autopartage, decembre 2025",
+      "url": "https://www.citiz.coop/uploads/2026/01/Le-livre-blanc-de-l-autopartage-Citiz-12-2025.pdf",
+      "pages": "14-15 : soutiens, vehicules, usages publics, electrification",
+      "file": "citiz_202512.pdf",
+      "sha256": "2b4076647a8dc16b34bf46291ef2e2c818f615ef82fc2d598f806bb6abd0adb4"
+    },
+    {
+      "id": "lyon",
+      "title": "Metropole de Lyon, deliberation 2025-3243, 15 decembre 2025",
+      "url": "https://agora.grandlyon.com/portail/seances/15-12-2025?assembly=Conseil&type=apres&role=usager&format=html",
+      "document_url": "https://agora.grandlyon.com/portail/jsp/openfile.jsp?pdf=A9iCZwGvgK5FubNtu322bcS53GS0sK4fqUNzpPiImFcNNkx%2BTqSn6NcCoEvAfojpQXos53usMrm22QTPUoUGF6cAa90Pa%2BnvfXSUNjFtjPreMl36LBBhYVIVGVr1y4ptylqhSyipfzEAAgIxxMCzRDxnAoTNf6Nv",
+      "pages": "10, 12, 46-49; applicable au 1er janvier 2026",
+      "file": "lyon_2025_3243.pdf",
+      "sha256": "408a62454c08454358353eedb125a88af18919e0c0725ed2aebc94349875d393"
+    }
+  ]
+}

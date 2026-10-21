@@ -1,14 +1,8 @@
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+data/
+*.log
+.idea/
 .ipynb_checkpoints/
-.DS_Store
-.env
-
-# Données lourdes : non versionnées
-data/raw/*
-data/interim/*
-data/processed/*
-!data/raw/.gitkeep
-!data/interim/.gitkeep
-!data/processed/.gitkeep

@@ -1,0 +1,52 @@
+{
+  "leaflet.js": {
+    "url": "https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js",
+    "sha256": "5819285cec137b229c94e1ee5ad73e8b6b84345a4367d60f75fe477fe0fb7b03",
+    "bytes": 146715
+  },
+  "leaflet.css": {
+    "url": "https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css",
+    "sha256": "90b693d86392a4779c861b28cf307e7e59c3fb35328c4d8b95f58f814d38c722",
+    "bytes": 14657
+  },
+  "LICENSE.leaflet.txt": {
+    "url": "https://cdn.jsdelivr.net/npm/leaflet@1.9.3/LICENSE",
+    "sha256": "97c194191510b19c72d25094922821a888d5d9bafb909ea7a38c9bf5b6c40a08",
+    "bytes": 1394
+  },
+  "markercluster.js": {
+    "url": "https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.1.0/dist/leaflet.markercluster.js",
+    "sha256": "7e1a592d5bf4b1698700edecc0ac091166d41d3c31373611627b4e7b9faef067",
+    "bytes": 33555
+  },
+  "MarkerCluster.css": {
+    "url": "https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.1.0/dist/MarkerCluster.css",
+    "sha256": "f9b756b96397305917d2ff42bebdce58294f89879f0d0cfd18664fffbc59c5d7",
+    "bytes": 886
+  },
+  "MarkerCluster.Default.css": {
+    "url": "https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.1.0/dist/MarkerCluster.Default.css",
+    "sha256": "2d687359a406651b1616bac9c60fba667f134fce24d3fb6bb621c173aa9c1a96",
+    "bytes": 1346
+  },
+  "LICENSE.markercluster.txt": {
+    "url": "https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.1.0/MIT-LICENCE.txt",
+    "sha256": "c14f7ab1a0cfd6bb5c686802a553b182d7fe4ff2f02592be9fadd1c50526b76e",
+    "bytes": 1072
+  },
+  "layers.png": {
+    "url": "https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/images/layers.png",
+    "sha256": "1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6",
+    "bytes": 696
+  },
+  "layers-2x.png": {
+    "url": "https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/images/layers-2x.png",
+    "sha256": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf",
+    "bytes": 1259
+  },
+  "marker-icon.png": {
+    "url": "https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/images/marker-icon.png",
+    "sha256": "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437",
+    "bytes": 1466
+  }
+}

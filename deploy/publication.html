@@ -1,0 +1,34 @@
+<!doctype html><html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publication et crédits — Mobility Decision Lab</title>
+<style>body{max-width:1000px;margin:30px auto;padding:20px;font:16px/1.6 system-ui;color:#172e3b}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #ddd;padding:10px;
+overflow-wrap:anywhere}aside{background:#fff1d6;padding:20px}a{color:#087e80}</style>
+<a href="index.html">Retour au dashboard</a><h1>Publication, licences et crédits</h1>
+<aside><b>Assemblage statique opérationnel, autorisation de publication publique non certifiée.</b>
+Les flux Dott et Getaround ne déclarent aucune licence dans leurs métadonnées ni dans le PAN
+(vérification du 21 octobre 2026). Les autres mentions « à vérifier » et la licence spécifique
+TCL doivent aussi être résolues auprès des producteurs. Un flux accessible n'est pas une
+autorisation de redistribution. Toutes les couches ont été conservées conformément à la demande,
+sans modifier l'original. Ne pas ouvrir publiquement ce dossier sans lever ces réserves.</aside>
+<h2>Cartographie et logiciels</h2><p>OpenStreetMap et contributeurs : ODbL 1.0,
+<a href="https://www.openstreetmap.org/copyright">attribution et conditions</a>.
+Réseau OSM dérivé : tracés piétons inclus dans index.html, disponibles avec leur provenance.
+IGN / Géoplateforme : Plan IGN et photographies, Licence Ouverte, crédits maintenus
+sur les cartes; <a href="https://cartes.gouv.fr/cgu/">conditions du service</a>.
+Les tuiles visibles sont demandées directement à IGN; pas de cache massif ni de proxy.
+Repli vectoriel local si indisponibilité. Aucun suivi analytique ajouté.</p>
+<p>Leaflet BSD-2-Clause, MarkerCluster MIT, Plotly MIT. Notices originales conservées dans
+l'HTML historique et licences distribuées dans licences/.</p>
+<h2>Données, instantanés et confidentialité</h2><p>INSEE : données agrégées à 200 m,
+champ fiscal et millésime non confirmé, pas de ménages individuels.
+Vérifier la provenance exacte du CSV initial avant diffusion comme donnée officielle.
+Les positions de véhicules sont des instantanés de flux publics, pas des disponibilités en temps réel.
+Aucun nom d'usager, trajet personnel, réservation ou clé d'API applicative identifié.
+La revue ne certifie pas l'absence de toute donnée réidentifiable : Getaround peut concerner
+des voitures de particuliers. Cette question fait partie des réserves avant publication.</p>
+<table><thead><tr><th>Source</th><th>Licence déclarée / réserve</th><th>Producteur</th></tr></thead>
+<tbody><tr><td>Citiz Metropole de Lyon</td><td>lov2</td><td>https://data.grandlyon.com/files/rdata/lpa_mobilite.donnees/gbfs.json</td></tr><tr><td>Velo&#x27;v</td><td>lov2</td><td>https://download.data.grandlyon.com/files/rdata/jcd_jcdecaux.jcdvelov/gbfs.json</td></tr><tr><td>Dott Lyon</td><td>non precisee dans le PAN</td><td>https://gbfs.api.ridedott.com/public/v2/lyon/gbfs.json</td></tr><tr><td>Leo&amp;Go</td><td>lov2</td><td>https://download.data.grandlyon.com/files/rdata/lag_leoandgo.disponibilite/gbfs.json</td></tr><tr><td>Getaround Lyon</td><td>non precisee dans le PAN</td><td>https://fr.getaround.com/gbfs/v3/lyon/gbfs</td></tr><tr><td>Autopartage Clem France</td><td>non precisee dans le PAN</td><td>https://gbfs.clem.mobi/gbfs.json</td></tr><tr><td>TCL - archive officielle PAN avril 2022</td><td>mobility-licence</td><td>https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/c6a3d03f-f8e4-44f3-9e7d-fcaf1ab30b92/c6a3d03f-f8e4-44f3-9e7d-fcaf1ab30b92.20220415.060247.709832.zip</td></tr><tr><td>Gares de voyageurs du reseau ferre national</td><td>odc-odbl</td><td>https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/gares-de-voyageurs/exports/geojson</td></tr><tr><td>Stations de recharge electrique</td><td>a verifier sur la fiche producteur</td><td>https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=metropole-de-lyon%3Anrj_energie.irve&amp;outputFormat=application%2Fjson&amp;srsName=EPSG%3A4326</td></tr><tr><td>Parkings de la Metropole</td><td>a verifier sur la fiche producteur</td><td>https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=metropole-de-lyon%3Apvo_patrimoine_voirie.pvoparking&amp;outputFormat=application%2Fjson&amp;srsName=EPSG%3A4326</td></tr><tr><td>Lieux de covoiturage</td><td>a verifier sur la fiche producteur</td><td>https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=metropole-de-lyon%3Apvo_patrimoine_voirie.covoiturage&amp;outputFormat=application%2Fjson&amp;srsName=EPSG%3A4326</td></tr><tr><td>Arrondissements officiels de Lyon</td><td>a verifier sur la fiche producteur</td><td>https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=metropole-de-lyon%3Aadr_voie_lieu.adrarrond&amp;outputFormat=application%2Fjson&amp;srsName=EPSG%3A4326</td></tr></tbody></table><p>Le détail technique est dans
+<a href="publication_audit.json">publication_audit.json</a>. Les PDF financiers restent chez leurs
+éditeurs; liens, pages et empreintes sont consultables dans le dashboard, sans republication
+intégrale des documents.</p></html>

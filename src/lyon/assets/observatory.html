@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lyon — Observatoire de la mobilité</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css">
+<style>__CSS__</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div><div class="eyebrow">EPITECH × CITIZ · HACKATHON MOBILITY</div>
+    <h1>Lyon <span>— Observatoire de la mobilité</span></h1>
+    <p>Population, transports et mobilités partagées</p>
+    <div class="badges"><span>Commune 69123 · 9 arrondissements</span><span id="collection-date"></span><span>INSEE · millésime non confirmé</span></div></div>
+    <div class="hero-mark" aria-hidden="true">LY<span>ON</span><small>OBSERVATOIRE LOCAL</small></div>
+  </header>
+  <div class="temporal-note"><b>Lecture temporelle</b> Citiz, Vélo'v et véhicules : snapshots horodatés. <strong>TCL : archive 2022, pas l'offre actuelle.</strong> Aucun mélange silencieux de millésimes.</div>
+  <noscript>Activez JavaScript pour utiliser la carte et les filtres. Les données et leurs limites restent disponibles dans les exports CSV.</noscript>
+  <section class="filters panel" aria-label="Filtres liés">
+    <div class="filter-top"><div><span class="section-kicker">EXPLORER LE TERRITOIRE</span><h2>Une lecture adaptée à votre question</h2></div>
+    <label class="district-select">Secteur <select id="district"><option value="">Lyon entière</option></select></label></div>
+    <div class="presets" role="group" aria-label="Vues rapides">
+      <button data-preset="all" class="active">Toutes les mobilités</button><button data-preset="citiz">Citiz uniquement</button>
+      <button data-preset="transit">Transports en commun</button><button data-preset="shared">Vélos & trottinettes</button>
+      <button data-preset="population">Population seule</button>
+    </div>
+    <div class="mode-options" id="mode-options"></div>
+    <div class="switches">
+      <label><input id="population-toggle" type="checkbox" checked> Population sur la carte</label>
+      <label><input id="historical-toggle" type="checkbox" checked> Inclure TCL <b>historique 2022</b></label>
+      <label><input id="vehicles-toggle" type="checkbox"> Afficher les véhicules instantanés (hors KPI de stations)</label>
+    </div>
+    <p class="filter-help">Les filtres mettent à jour les points, les KPI de mobilité et les graphiques. Le secteur filtre aussi les carreaux ; la population affichée reste celle des carreaux entièrement inclus dans ce secteur.</p>
+  </section>
+  <section id="kpi-grid" class="kpi-grid" aria-label="Indicateurs clés" aria-live="polite"></section>
+  <section class="panel map-panel">
+    <div class="section-heading"><div><span class="section-kicker">LE TERRITOIRE EN UN COUP D'ŒIL</span><h2>La population rencontre les mobilités</h2><p id="map-count"></p></div>
+      <div class="map-actions"><label>Coloration <select id="metric"><option value="density_km2">Densité · hab/km²</option><option value="population">Habitants par carreau</option></select></label><button id="reset-map">Recentrer Lyon</button></div>
+    </div>
+    <div id="map" role="region" aria-label="Carte interactive de Lyon"></div>
+    <div class="map-footer"><div class="color-legend"><span id="legend-title">Habitants / km² du carreau entier</span><div class="gradient"></div><div class="legend-values"><span>0</span><span id="legend-max"></span></div></div>
+      <p>Carreaux réels de 200 × 200 m. Bord pointillé : carreau frontalier, habitants et densité du <b>carreau entier</b>. Cliquez sur un point ou un carreau pour ses détails.</p></div>
+  </section>
+  <div class="section-intro"><span class="section-kicker">COMPRENDRE L'OFFRE OBSERVÉE</span><h2>Des modes différents, des usages complémentaires</h2><p>Des lieux et infrastructures, pas des départs de lignes ni une mesure d'accessibilité. Les véhicules sont séparés.</p></div>
+  <section class="chart-grid">
+    <article class="panel chart-card"><h3>Les mobilités présentes</h3><p>Nombre de lieux distincts par mode · TCL historique 2022</p><div id="modes-chart" class="chart"></div></article>
+    <article class="panel chart-card"><h3>Les opérateurs du territoire</h3><p>10 premiers opérateurs et regroupement des autres · tous les points sont comptés</p><div id="operators-chart" class="chart"></div></article>
+  </section>
+  <section class="panel chart-card"><div class="section-heading"><div><span class="section-kicker">POPULATION × MOBILITÉ</span><h2>Où se concentrent les différents modes ?</h2><p>Nombre de points par classe de densité du carreau entier. Une case faible ne signifie pas une absence de desserte : une station peut être voisine.</p></div></div><div id="density-chart" class="chart wide"></div></section>
+  <section class="panel chart-card quality"><span class="section-kicker">UN CROISEMENT DESCRIPTIF</span>
+    <h2>Forte densité, peu de lieux observés dans le carreau</h2>
+    <p>Carreaux entièrement inclus dans le secteur, de plus de 20 000 hab/km², contenant 0 ou 1 lieu parmi les modes retenus. Seuils descriptifs, pas un diagnostic de desserte ni une recommandation. Les véhicules sont exclus ; TCL reste historique. Douze premiers par densité, sans limiter les autres calculs.</p>
+    <div id="dense-cells" class="table-scroll"></div>
+  </section>
+  <section class="chart-grid lower">
+    <article class="panel chart-card"><h3>La diversité des modes par secteur</h3><p>Nombre de modes ayant au moins un point observé · ce n'est pas un score de desserte</p><div id="diversity-chart" class="chart"></div></article>
+    <article class="panel insight-card"><span class="section-kicker">LIRE SANS SURINTERPRÉTER</span><h2>Une base pour le dialogue, pas encore une recommandation</h2>
+      <div id="insights"></div>
+      <p>Une absence de station dans un carreau ne signifie pas que ses habitants ne sont pas desservis. Pas de réseau piéton : aucune promesse d'accès à cinq minutes.</p>
+      <p>Les disponibilités affichées dans les fiches sont instantanées. Elles ne constituent jamais une capacité permanente.</p>
+    </article>
+  </section>
+  <details class="panel quality"><summary>Sources, dates et qualité des données <span>Consulter la traçabilité</span></summary>
+    <div id="quality-table" class="table-scroll"></div><ul class="methodology">__WARNINGS__</ul>
+    <p>Les emplacements Dott sont des zones virtuelles publiées par l'opérateur, pas des stations physiques. Les gares SNCF ne sont pas additionnées aux escales des compagnies ferroviaires. Le trolleybus n'est pas distingué du bus lorsque le GTFS ne le précise pas.</p>
+    <p>Les géométries d'arrondissements viennent du référentiel officiel Grand Lyon ; les points sur limite sont attribués une seule fois. Les contours peuvent avoir des dates de référence différentes. Les objets sans arrondissement certain restent inclus dans Lyon entière.</p>
+    <p>Les tuiles et bibliothèques Leaflet nécessitent Internet dans le navigateur. Données, calculs et Plotly sont locaux. Aucune clé d'accès privée n'est utilisée.</p>
+  </details>
+  <details class="panel quality"><summary>Catalogue des indicateurs et analyses de référence <span>Périmètres et formules</span></summary>
+    <p>Le tableau suivant est une référence communale non filtrée. Les cartes KPI et graphiques principaux au-dessus répondent aux filtres.</p>
+    <div class="table-scroll">__DETAILS__</div><p>Les analyses démographiques détaillées et l'ancienne présentation sont conservées dans <code>lyon_mobility_dashboard_analysis.html</code> et dans les notebooks.</p>
+  </details>
+  <footer>OBSERVATOIRE DE LYON · Prototype descriptif local · Epitech × Citiz <span>Commune uniquement — ni Métropole, ni aire d'attraction</span></footer>
+</div>
+<script id="observatory-data" type="application/json">__DATA__</script>
+<script>__PLOTLY__</script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+<script>__JS__</script>
+</body>
+</html>
